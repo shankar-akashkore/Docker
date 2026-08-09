@@ -1,4 +1,6 @@
------Docker command for mongo------
+-----------------------------------------
+Docker command for mongo
+-----------------------------------------
 docker run -d \
 > -p 27017:27017 \
 > -e MONGO_INITDB_ROOT_USERNAME=admin \
@@ -7,8 +9,9 @@ docker run -d \
 > --net mongo-network \
 > mongo
 
-
------Docker command for mongo-express------
+-----------------------------------------
+Docker command for mongo-express
+-----------------------------------------
 docker run -d \
 > -p 8081:8081 \ 
 > -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin \
@@ -26,3 +29,18 @@ docker rm -f mongodb && docker run -d \
 > -e MONGO_INITDB_ROOT_PASSWORD=password \
 > --name mongodb \
 > --net mongo-network mongo && docker restart mongo-express
+
+
+----------------------------------------
+Docker Private repository commands
+----------------------------------------
+
+docker login
+
+in AWS ECR
+aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 121881623428.dkr.ecr.ap-south-1.amazonaws.com
+
+docker tag docker-basic:latest 121881623428.dkr.ecr.ap-south-1.amazonaws.com/docker-basic:latest
+
+docker push 121881623428.dkr.ecr.ap-south-1.amazonaws.com/docker-basic:latest
+
