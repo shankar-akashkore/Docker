@@ -1,5 +1,11 @@
 version: '3'
 services:
+  docker-basic:
+    image: 121881623428.dkr.ecr.ap-south-1.amazonaws.com/docker-basic:1.0
+    ports:
+      - 3000:3000
+    environment:
+      - MONGO_URL=mongodb://admin:password@mongodb:27017
   mongodb:
     image: mongo
     ports:
